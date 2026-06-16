@@ -1,0 +1,14 @@
+# Generated reports and datasets
+reports/
+training/
+outputs/
+
+# Local logs and notebook caches
+*.log
+.ipynb_checkpoints/
+__pycache__/
+
+# Local environment overrides
+.env
+.env.*
+*.env
