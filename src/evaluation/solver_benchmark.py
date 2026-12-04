@@ -6,33 +6,15 @@ Outputs reports/coverage_report.csv.
 from __future__ import annotations
 
 import argparse
-import math
-import re
 from pathlib import Path
 from tqdm import tqdm
 
 import pandas as pd
 
+from src.evaluation.answers import compare_answers
 from src.parsers.prompt_parser import parse_prompt
 
-def compare_answers(ground_truth: str, predicted: str) -> bool:
-    """Compare answers with tolerance for floats and strict check for binary strings."""
-    gt = str(ground_truth).strip()
-    pred = str(predicted).strip()
-
-    if not gt or not pred:
-        return False
-
-    if re.fullmatch(r"[01]+", gt):
-        return pred.lower() == gt.lower()
-
-    try:
-        gt_val = float(gt)
-        pred_val = float(pred)
-        return math.isclose(gt_val, pred_val, rel_tol=1e-2, abs_tol=1e-5)
-    except Exception:
-        return pred.lower() == gt.lower()
-
+__all__ = ["compare_answers", "evaluate_row", "main"]
 
 def evaluate_row(args_tuple):
     row_id, prompt, gt_ans, cat = args_tuple
@@ -115,7 +97,6 @@ def main() -> None:
     print(f"Evaluating {len(rows_to_evaluate)} rows...")
 
     from concurrent.futures import ProcessPoolExecutor
-    import os
 
     num_workers = args.workers
     results = []

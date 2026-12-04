@@ -4,7 +4,6 @@ Classifies a rule candidate into operator families.
 """
 from __future__ import annotations
 
-from typing import Any, Dict
 
 
 def detect_operator_family(expr: str) -> str:

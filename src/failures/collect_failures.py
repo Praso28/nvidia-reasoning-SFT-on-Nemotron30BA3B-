@@ -29,7 +29,7 @@ def main() -> None:
     df = pd.read_csv(details_path)
 
     # Filter for incorrect predictions
-    failed_df = df[df["is_correct"] == False].copy()
+    failed_df = df[~df["is_correct"].astype(bool)].copy()
     
     print(f"Total benchmark samples: {len(df)}")
     print(f"Total failed samples   : {len(failed_df)}")

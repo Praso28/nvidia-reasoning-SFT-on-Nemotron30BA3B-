@@ -100,9 +100,9 @@ def generate_crypt_trace(prompt: str) -> Optional[str]:
             
         ct = concat_types[op]
         if ct == "fwd":
-            lines.append(f"  Result: All examples match Forward Concatenation (A + B).")
+            lines.append("  Result: All examples match Forward Concatenation (A + B).")
         else:
-            lines.append(f"  Result: All examples match Reverse Concatenation (B + A).")
+            lines.append("  Result: All examples match Reverse Concatenation (B + A).")
 
     lines.append("")
     lines.append("Applying to question:")

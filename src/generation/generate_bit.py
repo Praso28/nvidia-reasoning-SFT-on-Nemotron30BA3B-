@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 from src.solvers.bit_solver import RuleCandidate, _evaluate_rule, N_BITS
 

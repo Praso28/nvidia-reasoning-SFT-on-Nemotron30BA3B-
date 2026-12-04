@@ -1,13 +1,10 @@
 """Reasoning trace generator for symbolic cryptarithms, supporting backtracking search and concat rules."""
 from __future__ import annotations
 
-import re
-import sys
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from src.parsers.prompt_parser import parse_prompt
-from src.solvers.cryptarithm_solver import Solver, CryptarithmSolver, is_concat, _get_candidates_cached
+from src.solvers.cryptarithm_solver import Solver, is_concat, _get_candidates_cached
 from src.solvers.equation_solver import _all_candidates, _common_candidates, _rare_candidates, _rev
 from src.traces.crypt_trace import generate_crypt_trace as generate_concat_trace
 
@@ -675,7 +672,6 @@ def generate_crypt_trace(prompt: str, gt_ans: Optional[str] = None) -> Optional[
     b1 = f"{d3_ex1}{d4_ex1}"
     op1 = op_sym_ex1
 
-    from collections import defaultdict
     transformed_groups = {op1: []}
     for ex in arith_examples:
         s0_ex, s1_ex, op_sym_ex, s3_ex, s4_ex, rsyms_ex = ex

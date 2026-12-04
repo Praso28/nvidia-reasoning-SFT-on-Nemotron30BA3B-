@@ -1,7 +1,7 @@
 """Ambiguity analyzer for cryptarithm prompts."""
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Dict, List
 
 from src.crypt_research.operator_discovery import discover_operators
 

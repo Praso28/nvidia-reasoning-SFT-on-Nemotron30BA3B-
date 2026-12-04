@@ -11,18 +11,16 @@ from typing import Optional
 
 from src.parsers.prompt_parser import parse_prompt
 
-# Path to wonderland word list (same directory as the reference)
-_WONDERLAND_PATH = Path(__file__).parent.parent.parent.parent / "nemotron" / "reasoners" / "wonderland.txt"
-# Fallback: check relative paths
-_FALLBACK_PATH = Path(__file__).parent / "wonderland.txt"
+# Shared Wonderland vocabulary, also used by src/solvers/cipher_solver.py
+_WONDERLAND_PATH = Path(__file__).resolve().parent.parent / "solvers" / "wonderland.txt"
 
 
 @lru_cache(maxsize=1)
 def _load_wonderland() -> list[str]:
     """Load the Wonderland word list (sorted)."""
-    for wpath in [_WONDERLAND_PATH, _FALLBACK_PATH]:
+    for wpath in [_WONDERLAND_PATH]:
         if wpath.exists():
-            with wpath.open() as f:
+            with wpath.open(encoding="utf-8") as f:
                 words = [line.strip() for line in f if line.strip()]
             return sorted(words)
     # Fallback: common short words

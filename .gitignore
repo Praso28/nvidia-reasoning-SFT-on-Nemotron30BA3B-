@@ -12,3 +12,8 @@ __pycache__/
 .env
 .env.*
 *.env
+# Built site and caches
+_site/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/

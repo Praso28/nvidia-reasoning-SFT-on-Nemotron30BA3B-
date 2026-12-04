@@ -1,9 +1,8 @@
 """Bit manipulation solver using linear stride search and bit columns."""
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence
 
 from src.parsers.prompt_parser import parse_prompt
 from src.solvers.base_solver import BaseSolver

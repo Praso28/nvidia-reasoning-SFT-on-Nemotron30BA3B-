@@ -1,0 +1,210 @@
+{
+  "per_difficulty": 200,
+  "seed": 0,
+  "python": "3.13.18",
+  "results": {
+    "bit_manipulation": [
+      {
+        "difficulty": 1,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.34
+      },
+      {
+        "difficulty": 2,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.34
+      },
+      {
+        "difficulty": 3,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.33
+      }
+    ],
+    "cipher": [
+      {
+        "difficulty": 1,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.05
+      },
+      {
+        "difficulty": 2,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.04
+      },
+      {
+        "difficulty": 3,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.04
+      }
+    ],
+    "cryptarithm": [
+      {
+        "difficulty": 1,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.01
+      },
+      {
+        "difficulty": 2,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.01
+      },
+      {
+        "difficulty": 3,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.01
+      }
+    ],
+    "equation": [
+      {
+        "difficulty": 1,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 163,
+        "trace_built": 200,
+        "trace_correct": 163,
+        "seconds": 0.06
+      },
+      {
+        "difficulty": 2,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 180,
+        "trace_built": 200,
+        "trace_correct": 180,
+        "seconds": 0.07
+      },
+      {
+        "difficulty": 3,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 192,
+        "trace_built": 200,
+        "trace_correct": 192,
+        "seconds": 0.22
+      }
+    ],
+    "gravity": [
+      {
+        "difficulty": 1,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.06
+      },
+      {
+        "difficulty": 2,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.06
+      },
+      {
+        "difficulty": 3,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.06
+      }
+    ],
+    "numeral": [
+      {
+        "difficulty": 1,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.01
+      },
+      {
+        "difficulty": 2,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.01
+      },
+      {
+        "difficulty": 3,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.01
+      }
+    ],
+    "unit_conversion": [
+      {
+        "difficulty": 1,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.04
+      },
+      {
+        "difficulty": 2,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.04
+      },
+      {
+        "difficulty": 3,
+        "n": 200,
+        "routed": 200,
+        "solver_correct": 200,
+        "trace_built": 200,
+        "trace_correct": 200,
+        "seconds": 0.04
+      }
+    ]
+  }
+}

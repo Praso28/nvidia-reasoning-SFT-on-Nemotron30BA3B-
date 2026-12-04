@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 
 def generate_one(difficulty: int = 1, seed: Optional[int] = None) -> Dict[str, Any]:

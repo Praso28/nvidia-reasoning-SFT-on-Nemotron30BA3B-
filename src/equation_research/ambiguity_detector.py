@@ -1,8 +1,7 @@
 """Ambiguity detector for equation prompts."""
 from __future__ import annotations
 
-import re
-from typing import Any, Dict, List, Set
+from typing import Any, Dict, List
 
 from src.solvers.equation_solver import _all_candidates, _rev, _EXPR_RE
 
@@ -97,7 +96,7 @@ def detect_equation_ambiguity(examples: List[Dict[str, str]], question: str) -> 
     passing_rules = []
     possible_answers = set()
 
-    all_cands_func = lambda a, b, sa, sb: _all_candidates(a, b, sa, sb)
+    all_cands_func = _all_candidates
     ca_str, cb_str = group[0][0], group[0][1]
     
     for rev_ops in (False, True):

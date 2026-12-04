@@ -1,10 +1,9 @@
 """Reasoning trace generator for equation puzzles."""
 from __future__ import annotations
 
-import re
 from collections import defaultdict
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional
+from typing import Optional
 
 from src.parsers.prompt_parser import parse_prompt
 from src.solvers.equation_solver import (
@@ -583,7 +582,6 @@ def generate_equation_trace(prompt: str, gt_ans: Optional[str] = None) -> Option
     return "\n".join(lines)
 
 
-from dataclasses import dataclass
 if __name__ == "__main__":
     from src.generation.generate_equation import generate_one
     sample = generate_one(difficulty=2, seed=42)

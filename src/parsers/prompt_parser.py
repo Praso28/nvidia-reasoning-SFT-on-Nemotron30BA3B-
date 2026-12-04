@@ -5,7 +5,7 @@ Parses raw prompt strings into examples (inputs and outputs) and target question
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 
 def parse_prompt(prompt: str) -> Dict[str, Any]:

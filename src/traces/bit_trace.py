@@ -1,9 +1,8 @@
 """Reasoning trace generator for bit manipulation."""
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from src.parsers.prompt_parser import parse_prompt
 from src.solvers.bit_solver import (
@@ -18,13 +17,11 @@ from src.solvers.bit_solver import (
     _bit_not,
     N_BITS,
     SYM_FAMILIES,
-    ASYM_FAMILIES,
     PAIR_FAMILIES,
     UNARY_FAMILIES,
     CONSTANT_FAMILIES,
     DEFAULT_FAMILY,
     SECTION_ORDER,
-    _FAMILY_TO_SECTION,
 )
 
 
