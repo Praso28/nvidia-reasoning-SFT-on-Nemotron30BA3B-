@@ -58,11 +58,15 @@ make dataset DATA=train.csv                                                     
 
 ## 3. Leaderboard
 
-The competition has ended. No leaderboard score is recorded in this repository other than one comment in `scripts/convert_adapter.py`. That comment notes a submission at **0.75** whose adapter config left out the `up_proj`/`down_proj` modules, compared with public adapters at 0.85 and 0.86 that included them. The converter and packer were written to fix that. A score for the fixed submission isn't recorded here.
+The competition has ended. **The best score from my own trained adapters was about 0.75.** That figure comes from my record of my submissions; the Kaggle submission page isn't reproduced here.
+
+For context, public adapters shared during the competition scored 0.85 and 0.86 (noted in `scripts/convert_adapter.py`). One of my submissions used a copied public adapter and scored 0.86. That is not my result and is not counted as one.
+
+The converter's comments trace part of the gap to my 0.75 adapter config, which left out the `up_proj`/`down_proj` modules that the 0.85 and 0.86 adapters included. The converter and packer now require them, but no submission trained with the fix is recorded.
 
 ## 4. Known gaps
 
 - **Training notebook vs. packer.** `kaggle/notebook.ipynb` trains LoRA on `q/k/v/o_proj`, `in_proj` and `out_proj` only. `scripts/pack_submission.py` rejects a config without `up_proj` and `down_proj`. The notebook's own conversion step writes a config without them, so its output would fail the packer's check. Which configuration produced which submission isn't recorded.
-- **Warm start.** The notebook warm-starts from any PEFT adapter attached to the Kaggle session. Code comments name a public 0.86 adapter for this. A run that uses one is fine-tuning someone else's adapter, and its score should be read that way.
+- **Warm start.** The notebook warm-starts from any PEFT adapter attached to the Kaggle session. Code comments name the public 0.86 adapter for this. A run that uses one is fine-tuning someone else's adapter, and its score should be read that way. The about-0.75 figure above is from my own adapters.
 - **Dataset builder vs. the original datasets.** During the competition the SFT set went through versions v4 to v10, each made by patching the previous one with one-off scripts (now removed; they're in git history). `src/pipeline/build_sft_dataset.py` rebuilds a verified set from `train.csv` in one pass with the same verification rules. It's tested on generated data, but it hasn't been run against `train.csv` in this repository's CI.
 - **No model evaluation here.** Evaluating the fine-tuned model needs the 30B base model and a large GPU. `src/evaluation/validate_adapter.py` checks an adapter's structure, not its accuracy.
