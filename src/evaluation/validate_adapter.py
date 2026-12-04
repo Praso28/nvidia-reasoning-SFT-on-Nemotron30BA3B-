@@ -121,7 +121,7 @@ def validate_adapter_static(adapter_dir: Path, smoke_test: bool = False) -> bool
     return overall_passed
 
 def validate_vllm_load(adapter_dir: Path, base_model: str) -> bool:
-    print(f"\n--- Running Runtime vLLM Load Validation ---")
+    print("\n--- Running Runtime vLLM Load Validation ---")
     try:
         from vllm import LLM, SamplingParams
         from vllm.lora.request import LoRARequest

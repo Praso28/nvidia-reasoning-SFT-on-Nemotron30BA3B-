@@ -1,7 +1,7 @@
 """Rule miner for bit manipulation prompts."""
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import List
 
 from src.solvers.bit_solver import BitSolver
 

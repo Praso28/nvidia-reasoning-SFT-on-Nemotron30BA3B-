@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solver-verified reasoning SFT for Nemotron-3-Nano-30B</title>
+<meta name="description" content="Programmatic solvers that write verified reasoning traces for LoRA fine-tuning of Nemotron-3-Nano-30B-A3B. Try the solvers live in your browser.">
+<style>
+  :root {
+    --bg: #fbfbfa; --fg: #1d1d1f; --muted: #5f6368; --line: #e3e3e0; --card: #ffffff;
+    --accent: #3b6e22; --accent-soft: #eef5e9; --warn: #8a5a00; --warn-soft: #fff6e0; --code: #f4f4f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141414; --fg: #ececec; --muted: #a0a0a0; --line: #2c2c2c; --card: #1b1b1b;
+      --accent: #8fd16a; --accent-soft: #1f2a19; --warn: #f0c060; --warn-soft: #2a2414; --code: #202020;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.3rem; margin: 48px 0 12px; }
+  p, li { color: var(--fg); }
+  .lede { color: var(--muted); font-size: 1.1rem; margin: 0 0 20px; }
+  a { color: var(--accent); }
+  .links a { margin-right: 18px; font-weight: 600; text-decoration: none; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .note { background: var(--warn-soft); color: var(--fg); border-left: 3px solid var(--warn); padding: 12px 16px; border-radius: 6px; }
+  ol.pipeline { padding-left: 20px; }
+  ol.pipeline li { margin-bottom: 6px; }
+  code, pre, textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code); padding: 14px; border-radius: 8px; overflow: auto; max-height: 420px; white-space: pre-wrap; margin: 0; }
+  textarea { width: 100%; min-height: 170px; background: var(--code); color: var(--fg); border: 1px solid var(--line);
+             border-radius: 8px; padding: 12px; resize: vertical; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+  select, button { font: inherit; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--line);
+                   background: var(--card); color: var(--fg); }
+  button.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .status { color: var(--muted); font-size: 0.9rem; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 14px 0; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+  .ok { color: var(--accent); font-weight: 600; }
+  .bad { color: var(--warn); font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+  th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  td.lo { color: var(--warn); font-weight: 600; }
+  footer { margin-top: 64px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Solver-verified reasoning traces for Nemotron-3-Nano-30B</h1>
+  <p class="lede">Work from the NVIDIA Nemotron Model Reasoning Challenge (Kaggle, 2026). Programmatic solvers infer each puzzle's hidden rule, write a step-by-step trace, and only traces whose conclusion matches the label are kept to fine-tune a rank-32 LoRA adapter.</p>
+  <p class="links">
+    <a href="https://github.com/Praso28/nvidia-reasoning-SFT-on-Nemotron30BA3B-">Code on GitHub</a>
+    <a href="https://github.com/Praso28/nvidia-reasoning-SFT-on-Nemotron30BA3B-/blob/main/docs/RESULTS.md">Full results write-up</a>
+    <a href="#demo">Try the solvers</a>
+  </p>
+
+  <h2>The problem</h2>
+  <p>Every puzzle shows a few input/output examples produced by a hidden rule, then asks for the output of a new input. The base model had to infer the rule and answer inside a fixed token budget. Submissions were LoRA adapters of rank 32 or less; inference code could not be changed. The puzzles fall into seven families:</p>
+  <p><code>bit_manipulation</code> (8-bit transforms), <code>cipher</code> (letter substitution), <code>cryptarithm</code> (symbol-to-digit arithmetic), <code>equation</code> (unusual operators on numbers), <code>gravity</code> (a changed <em>g</em> in d = ½gt²), <code>numeral</code> (Roman numerals) and <code>unit_conversion</code> (an unknown scale factor).</p>
+
+  <h2>The approach</h2>
+  <ol class="pipeline">
+    <li><strong>Parse and route.</strong> A rule-based parser assigns each prompt to a family and extracts the examples and the question.</li>
+    <li><strong>Solve.</strong> A dedicated solver per family searches for the rule that explains every example (constraint search for cryptarithms, operator-and-format search for equations, per-bit rule mining for bit puzzles).</li>
+    <li><strong>Write the trace.</strong> A trace builder replays the solver's reasoning as plain text the model can learn: candidate rules, checks against each example, the arithmetic written out digit by digit.</li>
+    <li><strong>Verify and filter.</strong> A row is kept only if the trace's conclusion matches the label and the whole sample fits the token budget. Every rejection is counted by reason.</li>
+    <li><strong>Train.</strong> A self-contained Kaggle notebook fine-tunes a rank-32 LoRA on the verified set, converts the adapter to the layout the evaluator loads, validates it and packs <code>submission.zip</code>.</li>
+  </ol>
+
+  <h2 id="demo">Try the solvers</h2>
+  <div class="card">
+    <p style="margin-top:0">This runs the repository's own Python solvers and trace builders in your browser with <a href="https://pyodide.org">Pyodide</a>. Generate a puzzle, or paste one in the competition's format and edit it.</p>
+    <div class="row">
+      <select id="cat" aria-label="Puzzle family">
+        <option value="bit_manipulation">bit_manipulation</option>
+        <option value="cipher">cipher</option>
+        <option value="cryptarithm">cryptarithm</option>
+        <option value="equation">equation</option>
+        <option value="gravity" selected>gravity</option>
+        <option value="numeral">numeral</option>
+        <option value="unit_conversion">unit_conversion</option>
+      </select>
+      <select id="diff" aria-label="Difficulty">
+        <option value="1">difficulty 1</option>
+        <option value="2" selected>difficulty 2</option>
+        <option value="3">difficulty 3</option>
+      </select>
+      <button id="gen" disabled>New puzzle</button>
+      <button id="run" class="primary" disabled>Solve</button>
+      <span id="status" class="status">Loading Python (about 10 MB, first visit only)…</span>
+    </div>
+    <textarea id="prompt" spellcheck="false" aria-label="Puzzle prompt"></textarea>
+    <dl class="kv" id="out" hidden>
+      <dt>Detected family</dt><dd id="o-cat"></dd>
+      <dt>Expected answer</dt><dd id="o-exp"></dd>
+      <dt>Solver answer</dt><dd id="o-sol"></dd>
+      <dt>Trace concludes</dt><dd id="o-tr"></dd>
+    </dl>
+    <pre id="trace" hidden></pre>
+  </div>
+
+  <h2>Results</h2>
+  <div class="note">
+    <strong>Read this first.</strong> The table below measures the solvers and trace builders on puzzles drawn from this repository's own generators. It shows that the tooling works and where it does not. It is <em>not</em> a leaderboard score and says nothing directly about the fine-tuned model. Leaderboard results and what is and isn't verified are in <a href="https://github.com/Praso28/nvidia-reasoning-SFT-on-Nemotron30BA3B-/blob/main/docs/RESULTS.md">RESULTS.md</a>.
+  </div>
+  <p id="eval-meta" class="status"></p>
+  <table id="eval">
+    <thead><tr><th>Family</th><th>Puzzles</th><th>Routed correctly</th><th>Solver correct</th><th>Trace correct</th></tr></thead>
+    <tbody><tr><td colspan="5">Loading…</td></tr></tbody>
+  </table>
+  <p>The gap is in <code>equation</code>. In 51 of its 65 misses, the examples write a negative result with a plain minus sign, and the solver writes the answer with the puzzle's operator symbol in front instead. An expected-failure test pins that behaviour. The other 14 are puzzles the generator made ambiguous: every example fits both <code>a&nbsp;&minus;&nbsp;b</code> and <code>|a&nbsp;&minus;&nbsp;b|</code>. With the label available, as when building training data, every equation trace in the same sample is correct.</p>
+  <p>Reproduce with <code>make eval</code>.</p>
+
+  <footer>
+    Built from the repository by GitHub Actions on every push to <code>main</code>. The demo loads Pyodide from jsDelivr; nothing you type leaves your browser.
+  </footer>
+</main>
+
+<script type="module">
+  const pct = (a, n) => (100 * a / n).toFixed(1) + "%";
+  fetch("results/synthetic_eval.json").then(r => r.json()).then(rep => {
+    const body = document.querySelector("#eval tbody");
+    body.innerHTML = "";
+    for (const [cat, rows] of Object.entries(rep.results)) {
+      const sum = k => rows.reduce((s, r) => s + r[k], 0);
+      const n = sum("n");
+      const tr = document.createElement("tr");
+      const cells = [cat, n, pct(sum("routed"), n), pct(sum("solver_correct"), n), pct(sum("trace_correct"), n)];
+      cells.forEach((v, i) => {
+        const td = document.createElement("td");
+        td.textContent = v;
+        if (i >= 2 && parseFloat(v) < 100) td.className = "lo";
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    }
+    document.getElementById("eval-meta").textContent =
+      `${rep.per_difficulty} puzzles per difficulty level × 3 levels per family, seed ${rep.seed}, Python ${rep.python}. Traces are built without access to the label.`;
+  }).catch(() => {
+    document.querySelector("#eval tbody").innerHTML = '<tr><td colspan="5">Could not load results/synthetic_eval.json</td></tr>';
+  });
+
+  const $ = id => document.getElementById(id);
+  let api = null;
+  let expected = "";
+
+  function generate() {
+    const seed = Math.floor(Math.random() * 1e6);
+    const s = api.generate($("cat").value, $("diff").value, seed);
+    $("prompt").value = s.prompt;
+    expected = s.answer;
+    $("out").hidden = true;
+    $("trace").hidden = true;
+  }
+
+  function run() {
+    const t0 = performance.now();
+    const r = api.run($("prompt").value);
+    const ms = Math.round(performance.now() - t0);
+    const mark = (got) => got || "(none)";
+    $("o-cat").textContent = r.category;
+    $("o-exp").textContent = expected || "(unknown: puzzle was edited or pasted)";
+    $("o-sol").textContent = mark(r.solver_answer);
+    $("o-tr").textContent = mark(r.trace_answer);
+    $("out").hidden = false;
+    $("trace").textContent = r.trace || "No trace: the family was not recognised or the builder could not explain the examples.";
+    $("trace").hidden = false;
+    $("status").textContent = `Solved in ${ms} ms.`;
+  }
+
+  $("prompt").addEventListener("input", () => { expected = ""; });
+  $("gen").addEventListener("click", generate);
+  $("run").addEventListener("click", run);
+
+  import("./demo.js").then(m => m.boot()).then(a => {
+    api = a;
+    $("gen").disabled = false;
+    $("run").disabled = false;
+    $("status").textContent = "Ready.";
+    generate();
+  }).catch(err => {
+    $("status").textContent = "Could not load Python in this browser: " + err;
+  });
+</script>
+</body>
+</html>

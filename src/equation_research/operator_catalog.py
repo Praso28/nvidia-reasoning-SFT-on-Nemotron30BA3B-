@@ -1,8 +1,6 @@
 """Operator catalog for equation research."""
 from __future__ import annotations
 
-import re
-from typing import Any, Dict, List, Tuple
 
 
 def get_operator_type(op_name: str) -> str:

@@ -1,7 +1,7 @@
 """Symbol graph representation for cryptarithm equations."""
 from __future__ import annotations
 
-from typing import Any, Dict, List, Set, Tuple
+from typing import Dict, List, Set
 
 
 class SymbolGraph:

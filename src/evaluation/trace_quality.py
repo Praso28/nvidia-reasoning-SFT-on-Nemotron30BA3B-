@@ -9,7 +9,7 @@ from __future__ import annotations
 import argparse
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 import pandas as pd
 from tqdm import tqdm
 
@@ -277,7 +277,7 @@ def main() -> None:
     report_lines.append("")
     
     # Risky traces highlights
-    risky_df = results_df[results_df["is_risky"] == True]
+    risky_df = results_df[results_df["is_risky"].astype(bool)]
     report_lines.append("## Risky/Failed Traces Highlight")
     report_lines.append("")
     if risky_df.empty:

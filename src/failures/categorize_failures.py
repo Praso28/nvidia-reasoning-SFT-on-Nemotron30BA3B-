@@ -39,7 +39,7 @@ def main() -> None:
     if not benchmark_path.exists():
         raise FileNotFoundError(f"Benchmark CSV not found at {benchmark_path}. Run solver_benchmark.py first.")
 
-    print(f"Loading data...")
+    print("Loading data...")
     df_failed = pd.read_csv(clusters_path)
     df_all = pd.read_csv(benchmark_path)
 

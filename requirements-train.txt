@@ -1,0 +1,7 @@
+# GPU training and adapter conversion. On Kaggle these come preinstalled in the
+# competition image; this file is for running scripts/ outside Kaggle.
+-r requirements.txt
+torch>=2.3
+transformers>=4.46
+peft>=0.13
+safetensors>=0.4

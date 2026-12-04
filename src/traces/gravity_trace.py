@@ -4,7 +4,6 @@ Ported from nemotron reference reasoners/gravity.py.
 """
 from __future__ import annotations
 
-import re
 from typing import Optional
 
 from src.parsers.prompt_parser import parse_prompt

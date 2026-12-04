@@ -1,7 +1,7 @@
 """Cryptarithm operator discovery."""
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Dict, List
 
 
 def discover_operators(examples: List[Dict[str, str]]) -> Dict[str, str]:

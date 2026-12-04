@@ -5,15 +5,11 @@ Produces CSV reports describing the dataset and basic heuristics for category de
 from __future__ import annotations
 
 import argparse
-import csv
-import json
 import math
-import os
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List
 
-import numpy as np
 import pandas as pd
 
 

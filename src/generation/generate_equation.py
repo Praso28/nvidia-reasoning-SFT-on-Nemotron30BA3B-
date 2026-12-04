@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import random
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 from src.solvers.equation_solver import _all_candidates, _rev
 

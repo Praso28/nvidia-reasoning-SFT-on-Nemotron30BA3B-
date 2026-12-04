@@ -1,7 +1,6 @@
 """Helper arithmetic and formatting utilities for numerical solvers."""
 from __future__ import annotations
 
-import math
 
 
 def _fmt_int_with_dp(value: int, dp: int) -> str:
