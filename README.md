@@ -73,7 +73,7 @@ Steps 1 and 2 need the competition data, which Kaggle's rules don't allow me to 
 
 ## Results
 
-See **[docs/RESULTS.md](docs/RESULTS.md)** for what was measured, what wasn't, and the known gaps. In short: on generated puzzles every family's solver and trace builder is correct 100% of the time except `equation` (89.2% unaided, 100% when the label can break ties). Leaderboard results are reported there only as far as they can be backed up.
+See **[docs/RESULTS.md](docs/RESULTS.md)** for what was measured, what wasn't, and the known gaps. In short: on generated puzzles every family's solver and trace builder is correct 100% of the time except `equation` (89.2% unaided, 100% when the label can break ties). On the leaderboard, my best own adapter scored 0.816 public / 0.824 private. Submissions using a copied public adapter (0.85 to 0.86) aren't counted; RESULTS.md lists all 22 submissions.
 
 ## Repository layout
 

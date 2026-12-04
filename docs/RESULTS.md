@@ -58,11 +58,42 @@ make dataset DATA=train.csv                                                     
 
 ## 3. Leaderboard
 
-The competition has ended. No leaderboard score is recorded in this repository other than one comment in `scripts/convert_adapter.py`. That comment notes a submission at **0.75** whose adapter config left out the `up_proj`/`down_proj` modules, compared with public adapters at 0.85 and 0.86 that included them. The converter and packer were written to fix that. A score for the fixed submission isn't recorded here.
+The competition has ended. These are all 22 of my submissions, pulled from the Kaggle API on 2026-12-04 (scores out of 1.0; Kaggle reports public and private leaderboard scores):
+
+| Date (UTC) | Description | Public | Private | Adapter |
+|---|---|---:|---:|---|
+| 2026-06-15 | final_2 | 0.812 | 0.824 | own |
+| 2026-06-15 | final_1 | 0.816 | 0.820 | own |
+| 2026-06-15 | do or die | 0.788 | 0.808 | own |
+| 2026-06-15 | changed smthng | 0.816 | 0.820 | own |
+| 2026-06-15 | Ek vaari hor | 0.808 | 0.808 | own |
+| 2026-06-13 | good morning | 0.800 | 0.792 | own |
+| 2026-06-12 | retry | 0.860 | 0.836 | copied public |
+| 2026-06-11 | stripped unnecessary | 0.572 | 0.608 | own |
+| 2026-06-11 | watchout | 0.552 | 0.592 | own |
+| 2026-06-11 | remapping | 0.860 | 0.848 | copied public |
+| 2026-06-11 | Unf**kwithable | 0.496 | 0.544 | own |
+| 2026-06-10 | RUN | 0.716 | 0.716 | own |
+| 2026-06-08 | hopes | 0.464 | 0.472 | own |
+| 2026-06-08 | test_removeLM_head | 0.740 | 0.772 | own |
+| 2026-06-08 | Never fold | 0.752 | 0.768 | own |
+| 2026-06-07 | Wmk | 0.552 | 0.552 | own |
+| 2026-06-06 | Notebook final_adapter_conv, Version 1 | 0.532 | 0.572 | own |
+| 2026-06-04 | (no description) | 0.864 | 0.840 | copied public |
+| 2026-06-04 | Try_fork | 0.848 | 0.848 | copied public |
+| 2026-06-03 | kaggle_v2:90_random_test | 0.320 | 0.416 | own |
+| 2026-06-03 | (no description) | 0.484 | 0.524 | own |
+| 2026-06-01 | first try with 21 cot(s) | 0.540 | 0.536 | own |
+
+**Which scores are mine.** Kaggle doesn't record what was inside each `submission.zip`, so the Adapter column is from my own account. The four submissions at 0.848 to 0.864 used a copied public adapter and are not my result. Every other submission used an adapter I trained.
+
+**My best own result:** `final_1` scored **0.816 public / 0.820 private**, and `final_2` scored 0.812 public / **0.824 private**. Both were submitted on the final day. My own scores rose from 0.54 on my first try to about 0.75 by 2026-06-08, then above 0.80 on the final days. The training notebook can warm-start from an attached public adapter (see Known gaps), and which own runs did that isn't recorded, so read the 0.80+ own scores with that in mind.
+
+The converter's comments trace part of my earlier 0.75-level gap to my adapter config, which left out the `up_proj`/`down_proj` modules that the public 0.85 and 0.86 adapters included. The converter and packer now require them. Which of the final-day runs included the fix isn't recorded.
 
 ## 4. Known gaps
 
 - **Training notebook vs. packer.** `kaggle/notebook.ipynb` trains LoRA on `q/k/v/o_proj`, `in_proj` and `out_proj` only. `scripts/pack_submission.py` rejects a config without `up_proj` and `down_proj`. The notebook's own conversion step writes a config without them, so its output would fail the packer's check. Which configuration produced which submission isn't recorded.
-- **Warm start.** The notebook warm-starts from any PEFT adapter attached to the Kaggle session. Code comments name a public 0.86 adapter for this. A run that uses one is fine-tuning someone else's adapter, and its score should be read that way.
+- **Warm start.** The notebook warm-starts from any PEFT adapter attached to the Kaggle session. Code comments name the public 0.86 adapter for this. A run that uses one is fine-tuning someone else's adapter, and its score should be read that way. Scores marked "own" above are from my own adapters.
 - **Dataset builder vs. the original datasets.** During the competition the SFT set went through versions v4 to v10, each made by patching the previous one with one-off scripts (now removed; they're in git history). `src/pipeline/build_sft_dataset.py` rebuilds a verified set from `train.csv` in one pass with the same verification rules. It's tested on generated data, but it hasn't been run against `train.csv` in this repository's CI.
 - **No model evaluation here.** Evaluating the fine-tuned model needs the 30B base model and a large GPU. `src/evaluation/validate_adapter.py` checks an adapter's structure, not its accuracy.
